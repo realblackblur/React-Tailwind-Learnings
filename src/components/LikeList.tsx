@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useReducer } from "react";
+import useTimer from "../hooks/useTimer";
 import LikeButton from "./LikeButton";
 
-interface Post {
+type Post = {
   id: number;
   title: string;
   liked: boolean;
   count: number;
-}
+};
+
+type Action = { type: "toggle_like"; id: number } | { type: "reset_all" };
 
 const posts: Post[] = [
   { id: 1, title: "My First Post", count: 0, liked: false },
@@ -14,47 +17,50 @@ const posts: Post[] = [
   { id: 3, title: "Learning TypeScript", count: 0, liked: false },
 ];
 
-const LikeList = () => {
-  const [postsState, setPostsState] = useState<Post[]>(posts);
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setSeconds((prev) => prev + 1);
-    }, 1000);
-
-    return () => {
-      clearInterval(intervalId);
-    };
-  }, []);
-
-  const handleLike = (id: number) => {
-    setPostsState((posts) => {
-      return posts.map((post) =>
-        post.id === id
+const reducer = (state: Post[], action: Action) => {
+  switch (action.type) {
+    case "toggle_like":
+      return state.map((post) =>
+        post.id === action.id
           ? {
-              id: post.id,
-              title: post.title,
+              ...post,
               liked: !post.liked,
               count: post.liked ? post.count - 1 : post.count + 1,
             }
           : post,
       );
-    });
-  };
+
+    case "reset_all":
+      return state.map((post) => ({
+        ...post,
+        liked: false,
+        count: 0,
+      }));
+
+    default:
+      return state;
+  }
+};
+
+const LikeList = () => {
+  const [postsState, dispatch] = useReducer(reducer, posts);
+  const { seconds } = useTimer();
 
   return (
     <>
+      <p>Time on page: {seconds}</p>
+
+      <button onClick={() => dispatch({ type: "reset_all" })}>Reset All</button>
+
       {postsState.map((post) => (
         <LikeButton
           key={post.id}
           title={post.title}
           liked={post.liked}
           count={post.count}
-          onLike={() => handleLike(post.id)}
+          onLike={() => dispatch({ type: "toggle_like", id: post.id })}
         />
       ))}
-      <p>Time on page: {seconds}s</p>
     </>
   );
 };
