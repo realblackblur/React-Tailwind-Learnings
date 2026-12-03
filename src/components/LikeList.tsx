@@ -44,12 +44,15 @@ const reducer = (state: Post[], action: Action) => {
 
 const LikeList = () => {
   const [postsState, dispatch] = useReducer(reducer, posts);
-  const { seconds } = useTimer();
+  const { seconds, isRunning, pause, resume, reset } = useTimer();
 
   return (
     <>
       <p>Time on page: {seconds}</p>
-
+      <button onClick={reset}>Reset Timer</button>
+      <button onClick={isRunning ? pause : resume}>
+        {isRunning ? "Pause" : "Resume"}
+      </button>
       <button onClick={() => dispatch({ type: "reset_all" })}>Reset All</button>
 
       {postsState.map((post) => (
