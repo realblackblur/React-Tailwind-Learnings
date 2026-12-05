@@ -1,4 +1,5 @@
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
+import useDebounce from "../hooks/useDebounce";
 import useTimer from "../hooks/useTimer";
 import LikeButton from "./LikeButton";
 
@@ -45,6 +46,8 @@ const reducer = (state: Post[], action: Action) => {
 const LikeList = () => {
   const [postsState, dispatch] = useReducer(reducer, posts);
   const { seconds, isRunning, pause, resume, reset } = useTimer();
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 500);
 
   const getLabel = () => {
     if (isRunning) return "Pause";
@@ -52,22 +55,36 @@ const LikeList = () => {
     return "Resume";
   };
 
+  const filteredPosts = postsState.filter((post) => {
+    return post.title.toLowerCase().includes(debouncedSearch.toLowerCase());
+  });
+
   return (
     <>
       <p>Time on page: {seconds}</p>
       <button onClick={reset}>Reset Timer</button>
       <button onClick={isRunning ? pause : resume}>{getLabel()}</button>
       <button onClick={() => dispatch({ type: "reset_all" })}>Reset All</button>
+      <input
+        type="search"
+        placeholder="Search"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
-      {postsState.map((post) => (
-        <LikeButton
-          key={post.id}
-          title={post.title}
-          liked={post.liked}
-          count={post.count}
-          onLike={() => dispatch({ type: "toggle_like", id: post.id })}
-        />
-      ))}
+      {filteredPosts.length === 0 ? (
+        <p>No Post Found!</p>
+      ) : (
+        filteredPosts.map((post) => (
+          <LikeButton
+            key={post.id}
+            title={post.title}
+            liked={post.liked}
+            count={post.count}
+            onLike={() => dispatch({ type: "toggle_like", id: post.id })}
+          />
+        ))
+      )}
     </>
   );
 };
