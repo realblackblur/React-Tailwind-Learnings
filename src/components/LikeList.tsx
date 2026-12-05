@@ -73,7 +73,7 @@ const LikeList = () => {
       />
 
       {filteredPosts.length === 0 ? (
-        <p>No Post Found!</p>
+        <p>No post found!</p>
       ) : (
         filteredPosts.map((post) => (
           <LikeButton
