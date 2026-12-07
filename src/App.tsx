@@ -1,19 +1,23 @@
-import LikeList from "./components/LikeList";
-import SearchBox from "./components/SearchBox";
-import ThemeMessage from "./components/ThemeMessage";
-import ThemeToggle from "./components/ThemeToggle";
+import { Link, Route, Routes } from "react-router";
 import ThemeProvider from "./context/ThemeProvider";
+import About from "./pages/About";
+import Home from "./pages/Home";
 
 const App = () => {
   return (
-    <>
-      <ThemeProvider>
-        <LikeList />
-        <SearchBox />
-        <ThemeToggle />
-        <ThemeMessage />
-      </ThemeProvider>
-    </>
+    <ThemeProvider>
+      {/* Navigation Links */}
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+      </nav>
+
+      {/* Page Routing */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </ThemeProvider>
   );
 };
 
