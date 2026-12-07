@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router";
+import { NavLink, Route, Routes } from "react-router";
 import ThemeProvider from "./context/ThemeProvider";
 import About from "./pages/About";
 import Home from "./pages/Home";
@@ -9,8 +9,24 @@ const App = () => {
     <ThemeProvider>
       {/* Navigation Links */}
       <nav>
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
+        <NavLink
+          to="/"
+          style={({ isActive }) => ({
+            fontWeight: isActive ? "bold" : "normal",
+            textDecoration: isActive ? "underline" : "none",
+          })}
+        >
+          Home
+        </NavLink>
+        <NavLink
+          to="/about"
+          style={({ isActive }) => ({
+            fontWeight: isActive ? "bold" : "normal",
+            textDecoration: isActive ? "underline" : "none",
+          })}
+        >
+          About
+        </NavLink>
       </nav>
 
       {/* Page Routing */}
