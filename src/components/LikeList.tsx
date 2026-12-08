@@ -1,22 +1,10 @@
 import { useReducer, useState } from "react";
+import { posts, type Post } from "../data/posts";
 import useDebounce from "../hooks/useDebounce";
 import useTimer from "../hooks/useTimer";
 import LikeButton from "./LikeButton";
 
-type Post = {
-  id: number;
-  title: string;
-  liked: boolean;
-  count: number;
-};
-
 type Action = { type: "toggle_like"; id: number } | { type: "reset_all" };
-
-const posts: Post[] = [
-  { id: 1, title: "My First Post", count: 0, liked: false },
-  { id: 2, title: "React is fun", count: 0, liked: false },
-  { id: 3, title: "Learning TypeScript", count: 0, liked: false },
-];
 
 const reducer = (state: Post[], action: Action) => {
   switch (action.type) {
