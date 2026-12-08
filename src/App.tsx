@@ -3,6 +3,7 @@ import ThemeProvider from "./context/ThemeProvider";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import PostDetail from "./pages/PostDetail";
 
 const App = () => {
   return (
@@ -33,6 +34,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/posts/:id" element={<PostDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </ThemeProvider>
