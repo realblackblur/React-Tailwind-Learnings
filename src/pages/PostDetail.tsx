@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { posts } from "../data/posts";
 
 type PostParams = {
@@ -9,16 +9,18 @@ const PostDetail = () => {
   const { id } = useParams<PostParams>();
 
   if (!id) {
-    return <h1>Id not found!</h1>;
+    return <p>Id not found!</p>;
   }
 
-  const postID = Number(id);
-  const post = posts.find((post) => post.id === postID);
+  const postId = Number(id);
+  const post = posts.find((post) => post.id === postId);
 
-  if (!post) {
-    return <p>Post not found!</p>;
-  }
-  return <h1>{post.title}</h1>;
+  return (
+    <div>
+      {post ? <h1>{post.title}</h1> : <p>No post found!</p>}
+      <Link to="/posts">Posts</Link>
+    </div>
+  );
 };
 
 export default PostDetail;
