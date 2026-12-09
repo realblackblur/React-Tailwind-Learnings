@@ -18,7 +18,7 @@ const PostDetail = () => {
   return (
     <div>
       {post ? <h1>{post.title}</h1> : <p>No post found!</p>}
-      <Link to="/posts">Posts</Link>
+      <Link to="/posts">Back to Posts</Link>
     </div>
   );
 };
