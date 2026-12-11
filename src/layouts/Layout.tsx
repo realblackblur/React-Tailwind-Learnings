@@ -12,11 +12,14 @@ const Layout = () => {
         <NavLink to="/" style={navStyle}>
           Home
         </NavLink>
+        <NavLink to="/posts" style={navStyle}>
+          Posts
+        </NavLink>
         <NavLink to="/about" style={navStyle}>
           About
         </NavLink>
-        <NavLink to="/posts" style={navStyle}>
-          Posts
+        <NavLink to="/contact" style={navStyle}>
+          Contact
         </NavLink>
       </nav>
       <Outlet />
