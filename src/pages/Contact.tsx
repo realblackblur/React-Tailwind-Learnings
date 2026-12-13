@@ -2,10 +2,21 @@ import { useState, type SubmitEvent } from "react";
 
 const Contact = () => {
   const [name, setName] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(name);
+
+    const trimmedName = name.trim();
+
+    if (!trimmedName) {
+      setError("Name is required");
+      return;
+    }
+
+    setError("");
+    console.log(trimmedName);
+    setName("");
   };
 
   return (
@@ -16,8 +27,12 @@ const Contact = () => {
         type="text"
         name="name"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => {
+          setName(e.target.value);
+          if (error) setError("");
+        }}
       />
+      {error && <p>{error}</p>}
       <button type="submit">Submit</button>
     </form>
   );
